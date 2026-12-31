@@ -269,9 +269,9 @@ export const HEART = (() => { // ровно 100 точек внутри серд
 })()
 
 /* ---------- первый экран: единственное тёплое окно ---------- */
-export function warmWindow(cv, t) {
+export function warmWindow(cv, t, floor) { // floor: где начинается текст
   const [c, w, h] = fit(cv); c.clearRect(0, 0, w, h)
-  const W = Math.min(w * .5, 230), H = W * 1.22, x = w - W - w * .11, y = Math.max(74, h * .5 - H - 40), fl = .97 + Math.sin(t * 2.3) * .015 + Math.sin(t * 5.1) * .01
+  const W = Math.min(w * .5, 230, Math.max(90, (floor - 112) / 1.22)), H = W * 1.22, x = w - W - w * .11, y = Math.max(78, floor - H - 34), fl = .97 + Math.sin(t * 2.3) * .015 + Math.sin(t * 5.1) * .01
   glow(c, x + W / 2, y + H / 2, W * 1.75, WARM, .5 * fl)
   let q = c.createLinearGradient(0, y, 0, y + H); q.addColorStop(0, '#ffd293'); q.addColorStop(.6, '#ffb76c'); q.addColorStop(1, '#e98a48'); c.fillStyle = q; c.fillRect(x, y, W, H)
   c.save(); c.beginPath(); c.rect(x, y, W, H); c.clip()

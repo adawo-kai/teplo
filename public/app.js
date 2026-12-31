@@ -198,7 +198,7 @@ function frame(ms) {
   if (D && !calm) for (const f of big) { f.y += f.v * dt * 1.4; if (f.y > 1.05) { f.y = -.05; f.x = R0() } c.globalAlpha = .26 * snowK * (1 - warm * .5); c.drawImage(blob, (f.x + Math.sin(t * .5 + f.a) * .05) * w - f.r, f.y * h - f.r, f.r * 2, f.r * 2) }
   if (D && S.vis) {
     document.documentElement.style.setProperty('--top', rgb(mix(C0[0], C1[0], warm)))
-    if (S.vis.has(S.hero)) warmWindow($('.win'), t)
+    if (S.vis.has(S.hero)) warmWindow($('.win'), t, $('.hero .to').offsetTop)
     if (S.vis.has(S.meet)) { const p = prog(S.meet); meet($('canvas', S.meet), p, t); caps(p) }
     if (S.vis.has(S.days)) { const p = prog(S.days); house($('canvas', S.days), clamp(p / .56), S.n, t); dayText(p) }
     for (const e of S.vis) if (e.dataset?.s) { const r = e.getBoundingClientRect(); if (r.right < -20 || r.left > innerWidth + 20) continue; const [c, w, h] = fit(e); scenes[e.dataset.s](c, w, h, t, bst) }
