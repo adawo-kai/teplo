@@ -4,3 +4,6 @@ shots/
 gotovo/
 .vercel/
 .env*
+
+.vercel
+.env*
