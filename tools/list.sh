@@ -1,0 +1,1 @@
+cd /d/projects/teplo/shots; ffmpeg -y -loglevel error $(for f in $2; do echo "-i $f.jpg"; done) -filter_complex "$(n=0; for f in $2; do echo -n "[$n]scale=390:-2[a$n];"; n=$((n+1)); done; i=0; for f in $2; do echo -n "[a$i]"; i=$((i+1)); done; echo "hstack=inputs=$i")" -q:v 3 $1.jpg

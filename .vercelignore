@@ -1,0 +1,6 @@
+node_modules/
+private/
+shots/
+gotovo/
+.vercel/
+.env*
