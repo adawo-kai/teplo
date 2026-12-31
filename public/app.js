@@ -71,7 +71,7 @@ function build() {
   document.title = d.hero.title.join(' ')
   $('#main').innerHTML = `
 <section class="hero in" data-t="-9"><canvas class="win" aria-hidden="true"></canvas><p class="to">${esc(d.hero.to)}</p><h1 style="--i:1">${d.hero.title.map((x) => `<span>${x}</span>`).join('')}</h1><p class="sub" style="--i:3">${esc(d.hero.sub)}</p><div class="ln" style="--i:4" aria-hidden="true"></div></section>
-<section class="meet" data-t="-8"><div class="stage"><canvas aria-hidden="true"></canvas>${d.meet.map((m) => `<p class="cap w ${m.k}">${m.k === 'him' || m.k === 'her' ? '— ' : ''}${esc(m.t)}</p>`).join('')}</div></section>
+<section class="meet" data-t="-8"><div class="stage"><canvas aria-hidden="true"></canvas>${d.meet.map((m) => `<p class="cap w ${m.k}">${m.h ? `<small>${esc(m.h)}</small>` : ''}${m.k === 'him' || m.k === 'her' ? '— ' : ''}${esc(m.t)}</p>`).join('')}</div></section>
 <section class="days" data-t="3"><div class="stage"><canvas aria-hidden="true"></canvas><div class="top"><p class="q">${esc(d.days.before)}</p><div class="num"><b>0</b><svg viewBox="0 0 200 100" fill="none" aria-hidden="true"><path pathLength="1" stroke="#ffb56b" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" d="M100 50C84 26 66 14 46 14 24 14 10 30 10 50s14 36 36 36c20 0 38-12 54-36s34-36 54-36c22 0 36 16 36 36s-14 36-36 36c-20 0-38-12-54-36"/></svg></div><p class="unit"></p></div><p class="note">${esc(d.days.note)}</p></div></section>
 <section class="moments" data-t="11"><div class="rail" tabindex="0" aria-label="Наши моменты">${d.moments.map((m) => `<article class="mo"><canvas data-s="${m.id}" role="img" aria-label="${esc(m.h)}"></canvas><h3>${esc(m.h)}</h3><p>${esc(m.t)}</p></article>`).join('')}</div></section>
 <section class="girl" data-t="18"><h2 class="rv">${esc(d.her.h)}</h2><div class="doll">${dollSVG}<p class="hint">${esc(d.her.hint)}</p></div><div class="looks">${d.her.looks.map((l, i) => `<button type="button" aria-pressed="${i === 2}">${esc(l.b)}</button>`).join('')}</div><p class="lookt" aria-live="polite">${esc(d.her.looks[2].t)}</p><p class="scarf rv">${esc(d.her.scarf)}</p></section>
@@ -79,7 +79,7 @@ function build() {
 <section class="song" data-t="30"><h2 class="rv">${esc(d.song.h)}</h2><p class="for">${esc(d.song.for)}</p>${d.song.verses.map((v) => `<div class="vs${v.c ? ' c' : ''}">${v.l.map((l) => `<p>${esc(l)}</p>`).join('')}</div>`).join('')}<h2 class="fin rv">${esc(d.song.end)}</h2></section>
 <section class="plans" data-t="34"><h2 class="w rv">${esc(d.plans.h)}</h2><p>${esc(d.plans.p)}</p>${d.plans.list.map((t) => `<button type="button" class="tk" aria-pressed="false"><span class="a"><h3>${esc(t.h)}</h3><dl><dt>${esc(t.a)}</dt><dd>${esc(t.b)}</dd><dt>${esc(t.c)}</dt><dd>${esc(t.d)}</dd></dl></span><span class="b"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 28C6 20 3 15 3 10.500a6.500 6.500 0 0 1 13-2 6.500 6.500 0 0 1 13 2C29 15 26 20 16 28z"/></svg><i>${esc(d.plans.yes)}</i></span></button>`).join('')}</section>
 <section class="end" data-t="35.5"><p class="cd"></p><button type="button" class="hold" aria-label="${esc(d.end.hold)}"><canvas></canvas></button><p class="tip" role="status">${esc(d.end.hold)}</p>
-<div class="after" hidden><h2 class="w">${esc(d.end.ny)}</h2><div class="let">${d.end.letter.map((x) => `<p class="rv">${esc(x)}</p>`).join('')}</div><button type="button" class="love"><span>${esc(d.end.love)}</span><small>${esc(d.end.flip)}</small></button><p class="sign">${esc(d.end.sign)}</p><button type="button" class="pill fw">${esc(d.end.more)}</button></div></section>
+<div class="after" hidden><h2 class="w">${esc(d.end.ny)}</h2><div class="let">${d.end.letter.map((x) => `<p class="rv">${esc(x)}</p>`).join('')}</div><button type="button" class="love"><span>${esc(d.end.say[0][0])}</span><small>${esc(d.end.say[0][1])}</small></button><p class="sign">${esc(d.end.sign)}</p><button type="button" class="pill fw">${esc(d.end.more)}</button></div></section>
 <dialog aria-label="${esc(d.reasons_ui.h)}"><div class="hd"><h2>${esc(d.reasons_ui.h)}</h2><button type="button" class="pill g cl">${esc(d.reasons_ui.close)}</button></div><ol>${d.reasons.map((r, i) => `<li><span>${i + 1}</span><p>${rich(r)}</p></li>`).join('')}</ol></dialog>`
   S = { hero: $('.hero'), meet: $('.meet'), days: $('.days'), caps: $$('.cap'), n, vis: new Set() }
   const io = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? S.vis.add(e.target) : S.vis.delete(e.target) }), { rootMargin: '10% 0px' })
@@ -92,7 +92,7 @@ function measure() { VH = innerHeight; if (!D) return; anchors = $$('[data-t]').
 let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw || !D) { lw = innerWidth; layFrost() } measure() }); setInterval(measure, 1500)
 
 const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - VH)) }
-const CUT = [.0, .15, .32, .47, .59, .69, .79, 1.2]
+const CUT = [.0, .12, .26, .39, .57, .67, .75, .83, 1.2]
 function caps(p) { S.caps.forEach((c, i) => { const a = CUT[i], b = CUT[i + 1], o = (i ? ss(a, a + .028, p) : 1) * (1 - ss(b - .028, b, p)); c.style.opacity = o; c.style.transform = `translateY(${(1 - ss(a, a + .035, p)) * (i ? 22 : 0) - ss(b - .028, b, p) * 18}px)`; c.style.visibility = o > .01 ? 'visible' : 'hidden' }) }
 let dshow = -1
 function dayText(p) {
@@ -111,7 +111,7 @@ function bowling() { const cv = $('canvas[data-s=bowl]'); cv.style.cursor = 'poi
 const cr = {}
 function reasons() {
   const sec = $('.reasons'), box = $('.reasons .r'), num = $('.reasons .n'), R = rnd(100); let lock = false
-  cr.cv = $('canvas', sec); cr.sp = [1, 2, 3, 4, 5].map((s) => crystal(s * 7, 128)); cr.got = clamp(+store.get('teplo') || 0, 0, 100)
+  cr.cv = $('canvas', sec); cr.sp = ['#ffffff', '#c9a8ff', '#dfe4ee', '#b48cf2', '#ffffff'].map((c, s) => crystal((s + 1) * 7, 128, c)); cr.got = clamp(+store.get('teplo') || 0, 0, 100)
   cr.f = Array.from({ length: 15 }, (_, i) => ({ x: R(), y: R(), s: 26 + R() * 34, v: .018 + R() * .022, a: R() * 6, k: i % 5, o: .5 + R() * .5 })); cr.fly = []
   const take = (px, py) => {
     if (lock || !S.vis.has(sec)) return; lock = true
@@ -143,7 +143,7 @@ function finale() {
   b.addEventListener('pointerdown', dn); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', (e) => e.preventDefault())
   b.addEventListener('keydown', (e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && dn(e)); b.addEventListener('keyup', up)
   $('.fw').onclick = () => salute(6)
-  const lv = $('.love'); let our = false; lv.onclick = () => { our = !our; lv.classList.add('sw'); setTimeout(() => { $('span', lv).textContent = our ? D.end.ours : D.end.love; $('small', lv).style.opacity = our ? 0 : 1; lv.classList.remove('sw') }, 250) }
+  const lv = $('.love'); let si = 0; lv.onclick = () => { si = (si + 1) % D.end.say.length; lv.classList.add('sw'); setTimeout(() => { $('span', lv).textContent = D.end.say[si][0]; $('small', lv).textContent = D.end.say[si][1]; if (si === 2) salute(3); lv.classList.remove('sw') }, 250) }
   const ny = new Date(2027, 0, 1).getTime(), cd = $('.cd'), tick = () => { const s = Math.ceil((ny - Date.now()) / 1000); if (s <= 0) { cd.textContent = ''; return } const p = (x) => String(x).padStart(2, '0'); cd.innerHTML = `${esc(D.end.wait)}<b>${p(s / 3600 | 0)}:${p((s / 60 | 0) % 60)}:${p(s % 60)}</b>`; setTimeout(tick, 1000 - Date.now() % 1000) }; tick()
 }
 function finish() {

@@ -35,8 +35,8 @@ export function person(c, x, y, s, o) {
     c.fillStyle = '#0b0d14'; c.beginPath(); c.ellipse(fx + (back ? 0 : 2.4), fy + 1.4, back ? 3.8 : 5.6, 3, 0, 0, 7); c.fill()
   }
   leg(ph + Math.PI, '#10141f'); leg(ph, '#171c2a')
-  const sh = her ? [214, 198, 178] : [46, 62, 88], lo = her ? [120, 112, 118] : [18, 25, 40]
-  const g = c.createLinearGradient(-13, 0, 13, 0), hi = mix(sh, her ? [255, 226, 186] : [168, 128, 96], lit)
+  const sh = her ? [142, 108, 196] : [46, 62, 88], lo = her ? [66, 48, 104] : [18, 25, 40]
+  const g = c.createLinearGradient(-13, 0, 13, 0), hi = mix(sh, her ? [226, 186, 226] : [168, 128, 96], lit)
   if (back) { g.addColorStop(0, rgb(mix(lo, sh, .55))); g.addColorStop(.5, rgb(mix(sh, hi, .35))); g.addColorStop(1, rgb(mix(lo, sh, .55))) }
   else { g.addColorStop(0, rgb(lo)); g.addColorStop(.55, rgb(mix(lo, sh, .8))); g.addColorStop(1, rgb(hi)) }
   c.fillStyle = g; c.beginPath()
@@ -113,7 +113,7 @@ function meetBack(w, h, d) {
   glow(c, w / 2, g - 60, w * .8, WARM, .16)
   // деревья и земля
   tree(c, w * .06, g + 4, 250, 5, '#0a0f1a'); tree(c, w * .95, g + 6, 286, 12, '#0a0f1a'); tree(c, w * .24, g, 118, 31, '#0d1422'); tree(c, w * .79, g, 112, 44, '#0d1422')
-  c.save(); c.font = `600 ${Math.min(24, w * .058)}px Golos,sans-serif`; c.letterSpacing = '5px'; c.textAlign = 'center'; c.shadowColor = 'rgba(255,190,120,.9)'; c.shadowBlur = 16 * d; c.fillStyle = '#ffe6c6'; c.fillText('КОСМОПАРК', w / 2 + 2, Y + 40); c.restore()
+  c.save(); c.font = `600 ${Math.min(24, w * .058)}px Golos,sans-serif`; c.letterSpacing = '5px'; c.textAlign = 'center'; c.shadowColor = 'rgba(255,190,120,.9)'; c.shadowBlur = 16 * d; c.fillStyle = '#ffe6c6'; c.fillText('КОСМОПАРК', w / 2 - Math.min(24, w * .058) * .56, Y + 40); c.restore()
   q = c.createLinearGradient(0, g, 0, h); q.addColorStop(0, '#1a212e'); q.addColorStop(.35, '#111826'); q.addColorStop(1, '#080c15'); c.fillStyle = q; c.fillRect(-M, g - 1, w + M * 2, h - g + 1)
   // мокрый асфальт: отражения витрин
   for (let i = 0; i < 60; i++) { const x = R() * w, y = g + R() * R() * (h - g) * .8, L = 8 + R() * 34; c.fillStyle = rgb([255, 190, 120], .02 + R() * .055); rr(c, x - L / 2, y, L, 1.2 + R() * 1.6, 1); c.fill() }
@@ -122,11 +122,11 @@ function meetBack(w, h, d) {
 export function meet(cv, p, t) {
   const [c, w, h] = fit(cv), d = cv.width / w; c.clearRect(0, 0, w, h)
   if (!mt || mt.w !== w || mt.h !== h) mt = { w, h, cv: meetBack(w, h, d) }
-  const g = h * .8, near = ss(.02, .4, p), talk = ss(.38, .95, p), z = 1 + .22 * near + .06 * talk, s = Math.min(1.42, h / 600)
+  const g = h * .8, near = ss(.02, .34, p), talk = ss(.36, .95, p), z = 1 + .22 * near + .06 * talk, s = Math.min(1.42, h / 600)
   c.save(); c.translate(w / 2, g); c.scale(z, z); c.translate(-w / 2, -g)
   c.drawImage(mt.cv, -40 + (near - .5) * -14, 0, w + 80, h)
   const k = .5 + .5 * near + Math.sin(t * 7) * .012
-  lamp(c, w / 2, g + 6, 236, k)
+  lamp(c, w / 2, g + 6, Math.min(236, h * .3 - 10), k)
   let q = c.createRadialGradient(w / 2, g + 26, 0, w / 2, g + 26, w * .46); q.addColorStop(0, rgb(WARM, .4 * k)); q.addColorStop(1, rgb(WARM, 0))
   c.save(); c.translate(0, g + 26); c.scale(1, .2); c.translate(0, -(g + 26)); c.fillStyle = q; c.fillRect(0, g - w, w, w * 2.1); c.restore()
   const gap = lerp(w * .62, 33 * s, near), hx = w / 2 - gap - 2, gx = w / 2 + gap + 2, wk = near > 0 && near < 1 ? ss(0, .06, near) * (1 - ss(.94, 1, near)) : 0, ph = near * 26
@@ -251,9 +251,9 @@ export const scenes = {
 }
 
 /* ---------- снежинки-кристаллы и сердце ---------- */
-export function crystal(seed, size) {
+export function crystal(seed, size, col = '#fff') {
   const cv = document.createElement('canvas'); cv.width = cv.height = size; const c = cv.getContext('2d'), R = rnd(seed), r = size * .44
-  c.translate(size / 2, size / 2); c.strokeStyle = '#fff'; c.lineCap = 'round'; c.lineWidth = size * .02
+  c.translate(size / 2, size / 2); c.strokeStyle = col; c.lineCap = 'round'; c.lineWidth = size * .02
   const br = Array.from({ length: 4 }, (_, i) => [.25 + i * .19, (.14 + R() * .22) * (1 - i * .12)]), hex = .12 + R() * .14
   for (let a = 0; a < 6; a++) { c.rotate(Math.PI / 3); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -r); for (const [p, l] of br) for (const q of [-1, 1]) { c.moveTo(0, -r * p); c.lineTo(q * r * l * .87, -r * (p + l * .5)) } c.moveTo(0, -r * hex); c.lineTo(r * hex * .866, -r * hex / 2); c.stroke() }
   return cv
@@ -278,7 +278,7 @@ export function warmWindow(cv, t, floor) { // floor: где начинается
   glow(c, x + W * .3, y + H * .3, W * .6, [255, 246, 222], .7)
   for (const [a, b] of [[0, 1], [W, -1]]) { q = c.createLinearGradient(x + a, 0, x + a + b * W * .24, 0); q.addColorStop(0, 'rgba(150,62,38,.75)'); q.addColorStop(1, 'rgba(196,98,58,.42)'); c.fillStyle = q; c.beginPath(); c.moveTo(x + a, y); c.lineTo(x + a + b * W * .25, y); c.bezierCurveTo(x + a + b * W * .23, y + H * .4, x + a + b * W * .13, y + H * .6, x + a + b * W * .15, y + H); c.lineTo(x + a, y + H); c.fill() }
   // две кружки на подоконнике, пар
-  for (const [mx, col, s] of [[.4, '#7d2b22', 1], [.59, '#f4e6d2', .88]]) { const X = x + W * mx, k = W * .068 * s, Y = y + H; c.fillStyle = col; c.beginPath(); c.roundRect(X - k, Y - k * 2.300, k * 2, k * 2.300, [2, 2, k * .6, k * .6]); c.fill(); c.strokeStyle = col; c.lineWidth = k * .34; c.beginPath(); c.arc(X + (mx < .5 ? -k : k), Y - k * 1.2, k * .58, 0, 7); c.stroke(); c.lineCap = 'round'; for (let j = 0; j < 2; j++) { const p = (t * .22 + j * .5 + mx) % 1; c.strokeStyle = `rgba(255,250,238,${.75 * Math.sin(p * Math.PI)})`; c.lineWidth = 2.200; c.beginPath(); for (let i = 0; i <= 10; i++) { const yy = Y - k * 2.7 - p * k * 3 - i * k * .3, xx = X + (j - .5) * k * .7 + Math.sin(i * .6 + t * 1.6 + j * 2) * k * .24; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy) } c.stroke() } }
+  for (const [mx, col, s] of [[.4, '#7d2b22', 1], [.59, '#7a56b4', .9]]) { const X = x + W * mx, k = W * .068 * s, Y = y + H; c.fillStyle = col; c.beginPath(); c.roundRect(X - k, Y - k * 2.300, k * 2, k * 2.300, [2, 2, k * .6, k * .6]); c.fill(); c.strokeStyle = col; c.lineWidth = k * .34; c.beginPath(); c.arc(X + (mx < .5 ? -k : k), Y - k * 1.2, k * .58, 0, 7); c.stroke(); c.lineCap = 'round'; for (let j = 0; j < 2; j++) { const p = (t * .22 + j * .5 + mx) % 1; c.strokeStyle = `rgba(255,250,238,${.75 * Math.sin(p * Math.PI)})`; c.lineWidth = 2.200; c.beginPath(); for (let i = 0; i <= 10; i++) { const yy = Y - k * 2.7 - p * k * 3 - i * k * .3, xx = X + (j - .5) * k * .7 + Math.sin(i * .6 + t * 1.6 + j * 2) * k * .24; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy) } c.stroke() } }
   c.restore()
   c.fillStyle = '#1a1f2e'; c.fillRect(x + W / 2 - 2.500, y, 5, H); c.fillRect(x, y + H * .36, W, 5); c.strokeStyle = '#1a1f2e'; c.lineWidth = 9; c.strokeRect(x - 2, y - 2, W + 4, H + 4)
   // гирлянда
