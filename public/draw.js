@@ -113,7 +113,7 @@ function meetBack(w, h, d) {
   glow(c, w / 2, g - 60, w * .8, WARM, .16)
   // деревья и земля
   tree(c, w * .06, g + 4, 250, 5, '#0a0f1a'); tree(c, w * .95, g + 6, 286, 12, '#0a0f1a'); tree(c, w * .24, g, 118, 31, '#0d1422'); tree(c, w * .79, g, 112, 44, '#0d1422')
-  c.save(); c.font = `600 ${Math.min(24, w * .058)}px Golos,sans-serif`; c.letterSpacing = '5px'; c.textAlign = 'center'; c.shadowColor = 'rgba(255,190,120,.9)'; c.shadowBlur = 16 * d; c.fillStyle = '#ffe6c6'; c.fillText('КОСМОПАРК', w / 2 - Math.min(24, w * .058) * .56, Y + 40); c.restore()
+  c.save(); c.font = `600 ${Math.min(24, w * .058)}px Golos,sans-serif`; c.letterSpacing = '5px'; c.textAlign = 'center'; c.shadowColor = 'rgba(255,190,120,.9)'; c.shadowBlur = 16 * d; c.fillStyle = '#ffe6c6'; c.fillText('КОСМОПАРК', w / 2 - Math.min(24, w * .058) * .33, Y + 40); c.restore()
   q = c.createLinearGradient(0, g, 0, h); q.addColorStop(0, '#1a212e'); q.addColorStop(.35, '#111826'); q.addColorStop(1, '#080c15'); c.fillStyle = q; c.fillRect(-M, g - 1, w + M * 2, h - g + 1)
   // мокрый асфальт: отражения витрин
   for (let i = 0; i < 60; i++) { const x = R() * w, y = g + R() * R() * (h - g) * .8, L = 8 + R() * 34; c.fillStyle = rgb([255, 190, 120], .02 + R() * .055); rr(c, x - L / 2, y, L, 1.2 + R() * 1.6, 1); c.fill() }
